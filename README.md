@@ -7,7 +7,7 @@ Built on [Open Bamboo Networking](https://github.com/ClusterM/open-bamboo-networ
 ## ⚠️ Required: ha-bambulab must be installed
 
 > [!IMPORTANT]
-> **Install [Bambu Lab (ha-bambulab)](https://github.com/greghesp/ha-bambulab) through HACS first. This extension requires ha-bambulab v2.2.26.**
+> **Install [Bambu Lab (ha-bambulab)](https://github.com/greghesp/ha-bambulab) through HACS first. This extension requires ha-bambulab v3.0.1.**
 >
 > Keep your existing Bambu Lab installation and printers. Bambu Open Network adds the features below to it.
 
@@ -32,7 +32,7 @@ Control and monitor your Bambu printer from Home Assistant through Bambu Cloud:
 
 ### 1. Before you start
 
-You need Home Assistant with HACS, an administrator account, and **[ha-bambulab v2.2.26](https://github.com/greghesp/ha-bambulab)** downloaded through HACS.
+You need Home Assistant with HACS, an administrator account, and **[ha-bambulab v3.0.1](https://github.com/greghesp/ha-bambulab)** downloaded through HACS.
 For cloud access, the printer must be online and already linked to the Bambu account you use in Bambu Handy.
 
 Keep any existing Bambu Lab printer entries. You do not need to remove or recreate them.
@@ -110,7 +110,7 @@ The sections below cover compatibility, transport, limitations and development.
 ### Compatibility and installation files
 
 - Home Assistant 2025.1 or newer on **Linux amd64 or aarch64**.
-- Required upstream integration: **ha-bambulab v2.2.26**.
+- Required upstream integration: **ha-bambulab v3.0.1**.
 - For manual installation, use the built release asset **bambu_open_network.zip**.
   GitHub's automatic source archives do not include the native runtimes.
 - This is a custom integration installed through HACS and HA's integration screen;
@@ -244,7 +244,7 @@ Model and firmware coverage remains limited. See [validation](docs/VALIDATION.md
 Native source: persano/open-bamboo-networking @ 85c2b52445721bccc49534e82f52650037189d4f, ABI 02.08.04.
 A reproducible build patch disables detached per-printer credential fetches;
 HA owns persistent provisioning and renewal. Reviewed ha-bambulab:
-v2.2.26 @ cd67ed90e08561175a831f35b45773fe427996d7.
+v3.0.1 @ 08632ec43b80060a301364b83d04cab950d87b5a.
 
 AGPL-3.0-or-later. Corresponding source accompanies binary releases.
 [Architecture](docs/ARCHITECTURE.md) · [German setup](PUBLISH_DE.md) · [Notices](NOTICE.md).
