@@ -10,7 +10,7 @@ apk add --no-cache build-base cmake ninja pkgconf git curl-dev openssl-dev \
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 git init "$work/obn"
-git -C "$work/obn" fetch --depth 1 https://github.com/persano/open-bamboo-networking.git "$commit"
+git -C "$work/obn" fetch --depth 1 https://github.com/kuddl1337/open-bamboo-networking.git "$commit"
 git -C "$work/obn" checkout --detach FETCH_HEAD
 test "$(git -C "$work/obn" rev-parse HEAD)" = "$commit"
 python3 "$repo_root/scripts/patch_upstream.py" "$work/obn"
