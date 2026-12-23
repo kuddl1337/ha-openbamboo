@@ -20,10 +20,16 @@ def method(path, classname, name):
     segment = "".join(source.splitlines(keepends=True)[start-1:node.end_lineno])
     return hashlib.sha256(textwrap.dedent(segment).encode()).hexdigest()
 
+METHODS = {
+    "BambuClient.connect": "upstream_bambu_client.py.txt",
+    "BambuClient.try_connection": "upstream_bambu_client.py.txt",
+    "PrintFun.mqtt_signature_required": "upstream_print_fun.py.txt",
+}
+# One directory of preserved upstream sources per reviewed ha-bambulab release.
 contracts = {
-    "BambuClient.connect": method(ROOT / "tests/fixtures/upstream_bambu_client.py.txt", "BambuClient", "connect"),
-    "BambuClient.try_connection": method(ROOT / "tests/fixtures/upstream_bambu_client.py.txt", "BambuClient", "try_connection"),
-    "PrintFun.mqtt_signature_required": method(ROOT / "tests/fixtures/upstream_print_fun.py.txt", "PrintFun", "mqtt_signature_required"),
+    release.name: {key: method(release / filename, *key.split("."))
+                   for key, filename in METHODS.items()}
+    for release in sorted((ROOT / "tests/fixtures").glob("v*"))
 }
 (ROOT / "custom_components/bambu_open_network/upstream_contract.json").write_text(
     json.dumps(contracts, indent=2) + "\n", encoding="utf-8")

@@ -3,7 +3,7 @@
 ## ⚠️ Voraussetzung: ha-bambulab muss installiert sein
 
 > [!IMPORTANT]
-> **Zuerst [Bambu Lab (ha-bambulab)](https://github.com/greghesp/ha-bambulab) über HACS installieren. Diese Erweiterung benötigt ha-bambulab v3.0.1.**
+> **Zuerst [Bambu Lab (ha-bambulab)](https://github.com/greghesp/ha-bambulab) über HACS installieren. Diese Erweiterung benötigt ha-bambulab v3.0.1 oder v3.0.2.**
 >
 > Lass deine vorhandene Bambu-Lab-Installation und deine Drucker bestehen. Bambu Open Network ergänzt sie um die folgenden Funktionen.
 
@@ -29,7 +29,7 @@ Steuere und überwache deine Bambu-Drucker über die Bambu Cloud direkt in Home 
 ### 1. Das brauchst du vorher
 
 - Home Assistant mit eingerichtetem **HACS** und einen HA-Administratorzugang.
-- **[ha-bambulab v3.0.1](https://github.com/greghesp/ha-bambulab)** muss bereits über HACS heruntergeladen sein.
+- **[ha-bambulab v3.0.1 oder v3.0.2](https://github.com/greghesp/ha-bambulab)** muss bereits über HACS heruntergeladen sein.
 - Für den Cloud-Zugriff: einen eingeschalteten, mit dem Internet verbundenen Drucker, der in deinem Bambu-Konto bereits angezeigt wird, beispielsweise in Bambu Handy.
 
 Wenn deine Drucker bereits über Bambu Lab eingerichtet sind, **lass diese Einträge bestehen**.
@@ -115,7 +115,7 @@ Ab hier stehen Kompatibilität, Funktionsgrenzen und Hintergrund zur Implementie
 ### Kompatibilität und Installationsdateien
 
 - Home Assistant **2025.1 oder neuer** auf **Linux amd64 oder aarch64**.
-- Benötigte Basisintegration: **ha-bambulab v3.0.1**.
+- Benötigte Basisintegration: **ha-bambulab v3.0.1 oder v3.0.2**.
 - Für eine manuelle Installation das gebaute Release-Paket **bambu_open_network.zip** verwenden. GitHubs automatische Quellcode-Archive enthalten die nativen Laufzeitdateien nicht.
 - Es handelt sich um eine benutzerdefinierte Integration. Die Einrichtung erfolgt über HACS und **Geräte & Dienste**, nicht über den Add-on-Store.
 

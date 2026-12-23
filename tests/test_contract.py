@@ -29,18 +29,32 @@ def extract(path, classname, names):
     return result
 
 class ContractTests(unittest.TestCase):
-    def test_reviewed_upstream_methods_match_inspect_contract(self):
-        source = extract(ROOT / "tests/fixtures/upstream_bambu_client.py.txt", "BambuClient",
+    def load(self, tmp, release):
+        fixtures = ROOT / "tests/fixtures" / release
+        source = extract(fixtures / "upstream_bambu_client.py.txt", "BambuClient",
                          {"connect", "try_connection"})
-        source += extract(ROOT / "tests/fixtures/upstream_print_fun.py.txt", "PrintFun",
+        source += extract(fixtures / "upstream_print_fun.py.txt", "PrintFun",
                           {"mqtt_signature_required"})
-        with tempfile.TemporaryDirectory() as tmp:
-            filename = Path(tmp) / "reviewed_upstream.py"
-            filename.write_text(source)
-            spec = importlib.util.spec_from_file_location("reviewed_upstream", filename)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            patch.check_contract(module, module)
-            module.BambuClient.connect = self.test_reviewed_upstream_methods_match_inspect_contract
-            with self.assertRaises(patch.IncompatibleUpstream):
+        name = "reviewed_upstream_" + release.replace(".", "_")
+        filename = Path(tmp) / f"{name}.py"
+        filename.write_text(source)
+        spec = importlib.util.spec_from_file_location(name, filename)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_reviewed_upstream_methods_match_inspect_contract(self):
+        for release in ("v3.0.1", "v3.0.2"):
+            with self.subTest(release), tempfile.TemporaryDirectory() as tmp:
+                module = self.load(tmp, release)
                 patch.check_contract(module, module)
+                module.BambuClient.connect = self.load
+                with self.assertRaises(patch.IncompatibleUpstream):
+                    patch.check_contract(module, module)
+
+    def test_methods_of_different_releases_do_not_mix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = self.load(tmp, "v3.0.1"), self.load(tmp, "v3.0.2")
+            new.BambuClient.try_connection = old.BambuClient.try_connection
+            with self.assertRaises(patch.IncompatibleUpstream):
+                patch.check_contract(new, new)

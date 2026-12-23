@@ -69,6 +69,18 @@ class PatchTests(unittest.TestCase):
         self.assertIsInstance(client, OpenBambooClient)
         self.assertIs(client.owner, owner)
 
+    def test_transport_adopts_the_requested_callback_api(self):
+        version2 = SimpleNamespace(value=2)
+        for args, kwargs, expected in (((), {}, 1), ((), {"client_id": "x"}, 1),
+                                       ((), {"callback_api_version": version2}, 2),
+                                       ((version2,), {}, 2)):
+            token = mod._CURRENT_OWNER.set(self.owner())
+            try:
+                client = self.client_module.mqtt.Client(*args, **kwargs)
+            finally:
+                mod._CURRENT_OWNER.reset(token)
+            self.assertEqual(client.callback_api, expected)
+
     def test_no_global_paho_patch(self):
         self.assertEqual(self.original_mqtt.Client(), "original")
         self.assertEqual(self.client_module.mqtt.Client(), "original")
