@@ -1,11 +1,11 @@
 """Constants for the Open Bamboo transport extension."""
 DOMAIN = "bambu_open_network"
 NAME = "Bambu Open Network"
-VERSION = "0.5.2"
+VERSION = "0.5.4"
 UPSTREAM_DOMAIN = "bambu_lab"
 PROTOCOL_VERSION = 4
 OBN_REPOSITORY = "persano/open-bamboo-networking"
 OBN_COMMIT = "85c2b52445721bccc49534e82f52650037189d4f"
-HA_BAMBULAB_COMMIT = "08632ec43b80060a301364b83d04cab950d87b5a"
+HA_BAMBULAB_COMMIT = "596555141453a94cd109e6bc1d9bbde70e462fe8"
 CONF_CREDENTIALS = "credentials_directory"
 DEFAULT_CREDENTIALS = "bambu_open_network/credentials"

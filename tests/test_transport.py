@@ -74,6 +74,22 @@ class TransportTests(unittest.TestCase):
         self.assertTrue(received.wait(3))
         self.assertEqual(results, [0])
 
+    def test_callback_arguments_follow_the_requested_paho_api(self):
+        for api, connected, disconnected in ((1, 4, 3), (2, 5, 5)):
+            with self.subTest(api=api):
+                client = self.make()
+                client.callback_api = api
+                calls = []
+                client.on_connect = lambda *args: calls.append(args)
+                client.on_disconnect = lambda *args: calls.append(args)
+                client._dispatch({"event": "connected"})
+                client._dispatch({"event": "disconnected", "rc": 5})
+                self.assertEqual([len(args) for args in calls], [connected, disconnected])
+                on, off = calls[0][3], calls[1][2 if api == 1 else 3]
+                self.assertEqual((on, off), (0, 5))
+                if api == 2:
+                    self.assertEqual((on.value, off.value), (0, 5))
+
     def test_missing_credentials_do_not_unlock_signed_commands(self):
         client = self.make(required=True)
         self.start(client)

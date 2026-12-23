@@ -28,11 +28,17 @@ def check_contract(client_module, model_module):
         "PrintFun.mqtt_signature_required": source_hash(
             model_module.PrintFun.mqtt_signature_required.fget),
     }
-    if actual != expected:
+    if actual not in expected.values():
         raise IncompatibleUpstream(
-            "ha-bambulab transport interface changed. Update Bambu Open Network "
+            "ha-bambulab transport interface changed (reviewed: "
+            f"{', '.join(expected)}). Update Bambu Open Network "
             "or disable this extension to use the original transport."
         )
+
+def callback_api(args, kwargs):
+    """Callback style requested from Paho: 2 since ha-bambulab v3.0.2, 1 before."""
+    requested = kwargs.get("callback_api_version", args[0] if args else None)
+    return 2 if getattr(requested, "value", requested) == 2 else 1
 
 class ScopedMqtt:
     def __init__(self, original, patch):
@@ -46,7 +52,8 @@ class ScopedMqtt:
         if owner is None or not self._patch.active or owner._mock:
             return self._original.Client(*args, **kwargs)
         client = OpenBambooClient(owner, self._patch.command, self._patch.state_root,
-                                 self._patch.credentials)
+                                 self._patch.credentials,
+                                 callback_api=callback_api(args, kwargs))
         with self._patch.clients_lock:
             self._patch.clients.add(client)
         return client

@@ -38,14 +38,27 @@ class PublishResult:
     def is_published(self) -> bool:
         return self._done.is_set() and self.rc == 0
 
+class ResultCode(int):
+    """Raw worker code readable like the ReasonCode of Paho's VERSION2 callbacks.
+
+    The number is deliberately not translated: ha-bambulab compares it with the
+    plain MQTT codes, for example 5 for a rejected access code.
+    """
+
+    @property
+    def value(self) -> int:
+        return int(self)
+
 class OpenBambooClient:
     """The small Paho surface used by ha-bambulab, not a general MQTT client."""
 
     def __init__(self, owner: Any, command: list[str], state_root: Path,
-                 credentials: Path, *, rpc_timeout: float = 12):
+                 credentials: Path, *, rpc_timeout: float = 12,
+                 callback_api: int = 1):
         self.owner, self.command = owner, list(command)
         self.state_root, self.credentials = Path(state_root), Path(credentials)
         self.rpc_timeout = rpc_timeout
+        self.callback_api = callback_api
         self.on_connect: Callable | None = None
         self.on_disconnect: Callable | None = None
         self.on_message: Callable | None = None
@@ -259,7 +272,10 @@ class OpenBambooClient:
             self.machine_state = None
             self._connected = True
             if self.on_connect:
-                self.on_connect(self, None, {}, 0)
+                if self.callback_api == 2:
+                    self.on_connect(self, None, {}, ResultCode(0), None)
+                else:
+                    self.on_connect(self, None, {}, 0)
         elif kind == "disconnected":
             self.command_replies.reset()
             self.machine_status_at = 0.0
@@ -268,7 +284,11 @@ class OpenBambooClient:
             self._discard_queued()
             if self.on_disconnect and not self._disconnect_sent:
                 self._disconnect_sent = True
-                self.on_disconnect(self, None, int(event.get("rc", 7)))
+                code = int(event.get("rc", 7))
+                if self.callback_api == 2:
+                    self.on_disconnect(self, None, None, ResultCode(code), None)
+                else:
+                    self.on_disconnect(self, None, code)
         elif kind == "capabilities":
             previous = self.signed_ready
             self.signed_ready = bool(event.get("signed_ready")) and self._connected

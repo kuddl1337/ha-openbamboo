@@ -1,5 +1,12 @@
 {
-  "BambuClient.connect": "4b695975dfc532c79e0e1bdacb3a6ee8fb327c15044394b869132dcc8a11c042",
-  "BambuClient.try_connection": "694325aa82560dd8cc6f39090b48d02fdaeaee2ca970da5e2fbc3875750a3366",
-  "PrintFun.mqtt_signature_required": "21b4e524fae2a4d9ecc17fcf769f634b925092ef82cfaaf1b54956b69ab2d01e"
+  "v3.0.1": {
+    "BambuClient.connect": "4b695975dfc532c79e0e1bdacb3a6ee8fb327c15044394b869132dcc8a11c042",
+    "BambuClient.try_connection": "694325aa82560dd8cc6f39090b48d02fdaeaee2ca970da5e2fbc3875750a3366",
+    "PrintFun.mqtt_signature_required": "21b4e524fae2a4d9ecc17fcf769f634b925092ef82cfaaf1b54956b69ab2d01e"
+  },
+  "v3.0.2": {
+    "BambuClient.connect": "ddfee2cf1fdce38a78ee45d25561fa86b895bc17271a287e2ec68bf85ae3bace",
+    "BambuClient.try_connection": "3c256482bfa36d456a453c758f2f8ce89802e87c8e4735dbe888793952ab7132",
+    "PrintFun.mqtt_signature_required": "21b4e524fae2a4d9ecc17fcf769f634b925092ef82cfaaf1b54956b69ab2d01e"
+  }
 }
